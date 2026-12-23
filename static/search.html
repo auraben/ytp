@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search · YouTube Downloader</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <section id="progress-card" class="progress-top hidden" aria-live="polite">
+      <div class="progress-top-inner">
+        <div class="progress-copy">
+          <h3 id="progress-title">Downloading…</h3>
+          <p id="progress-text" class="muted">Queued</p>
+        </div>
+        <strong id="progress-percent">0%</strong>
+        <a id="save-link" class="primary hidden" href="#">Save file</a>
+      </div>
+      <div class="bar"><span id="progress-bar"></span></div>
+    </section>
+
+    <main class="page search-page">
+      <header class="hero search-hero">
+        <div>
+          <h1>YouTube Search</h1>
+          <p class="lede">Search YouTube and open a result to download it.</p>
+        </div>
+        <nav class="site-nav" aria-label="Pages">
+          <a class="search-home-link" href="/">Downloader</a>
+          <a class="search-home-link active" href="/search">Search</a>
+        </nav>
+      </header>
+
+      <form id="search-form" class="youtube-search">
+        <div class="youtube-search-row">
+          <div class="youtube-search-field">
+            <input
+              id="search-query"
+              type="search"
+              placeholder="Search YouTube"
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="search-suggestions"
+            />
+            <ul id="search-suggestions" class="youtube-search-suggestions hidden" role="listbox"></ul>
+          </div>
+          <button class="youtube-search-submit" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span>Search</span>
+          </button>
+          <button id="filter-toggle" class="youtube-filter-toggle" type="button" aria-expanded="false" aria-label="Filters">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span>Filters</span>
+          </button>
+        </div>
+        <div id="search-filters" class="youtube-filters hidden">
+          <label>
+            <span>Type</span>
+            <select id="filter-type">
+              <option value="all">All</option>
+              <option value="video">Videos</option>
+              <option value="shorts">Shorts</option>
+              <option value="channel">Channel</option>
+              <option value="live">Live</option>
+              <option value="playlist">Playlist</option>
+            </select>
+          </label>
+          <label>
+            <span>Duration</span>
+            <select id="filter-duration">
+              <option value="all">Any</option>
+              <option value="under_three_mins">Under 3 minutes</option>
+              <option value="three_to_twenty_mins">3-20 minutes</option>
+              <option value="over_twenty_mins">Over 20 minutes</option>
+            </select>
+          </label>
+          <label>
+            <span>Uploaded</span>
+            <select id="filter-upload">
+              <option value="all">Any time</option>
+              <option value="today">Today</option>
+              <option value="week">This week</option>
+              <option value="month">This month</option>
+              <option value="year">This year</option>
+            </select>
+          </label>
+        </div>
+      </form>
+
+      <p id="search-status" class="muted search-status"></p>
+      <div id="search-error" class="youtube-search-error hidden" role="alert">
+        <div>
+          <strong>Search failed</strong>
+          <p id="search-error-text"></p>
+        </div>
+      </div>
+      <div id="search-empty" class="youtube-search-empty hidden">
+        <strong>No results</strong>
+        <p id="search-empty-text">No YouTube results found. Try different keywords or filters.</p>
+      </div>
+      <section id="search-results" class="yt-dl-grid" aria-live="polite"></section>
+      <div id="search-more" class="youtube-channel-more hidden">
+        <button id="search-more-btn" type="button">Show more results</button>
+      </div>
+    </main>
+    <script src="/static/search.js"></script>
+  </body>
+</html>
